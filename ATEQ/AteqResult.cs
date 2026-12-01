@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace SDK_Log_Capture_Tool.ATEQ
 {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.pegatroncorp.com/SFISWebService/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://www.pegatroncorp.com/SFISWebService/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
-  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">SFIS Web Services for TSP[v1.62 (SOA)]</wsdl:documentation>
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">SFIS Web Services for TSP[v1.65 (SOA)]</wsdl:documentation>
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://www.pegatroncorp.com/SFISWebService/">
       <s:element name="GetDatabaseInformation">
@@ -166,6 +166,38 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="WTSP_RESULT_MASSDATAResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WTSP_RESULT_MASSDATA_CLOB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="programId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="programPassword" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ISN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="error" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="device" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TSP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="status" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="CPKFlag" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aoiloc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data4" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data5" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data6" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data7" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="data8" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="clobType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="clobData" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WTSP_RESULT_MASSDATA_CLOBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WTSP_RESULT_MASSDATA_CLOBResult" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -468,6 +500,20 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="TEST_MD5">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Text" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TEST_MD5Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TEST_MD5Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="string" nillable="true" type="s:string" />
     </s:schema>
   </wsdl:types>
@@ -518,6 +564,12 @@
   </wsdl:message>
   <wsdl:message name="WTSP_RESULT_MASSDATASoapOut">
     <wsdl:part name="parameters" element="tns:WTSP_RESULT_MASSDATAResponse" />
+  </wsdl:message>
+  <wsdl:message name="WTSP_RESULT_MASSDATA_CLOBSoapIn">
+    <wsdl:part name="parameters" element="tns:WTSP_RESULT_MASSDATA_CLOB" />
+  </wsdl:message>
+  <wsdl:message name="WTSP_RESULT_MASSDATA_CLOBSoapOut">
+    <wsdl:part name="parameters" element="tns:WTSP_RESULT_MASSDATA_CLOBResponse" />
   </wsdl:message>
   <wsdl:message name="WTSP_GETIMACSoapIn">
     <wsdl:part name="parameters" element="tns:WTSP_GETIMAC" />
@@ -608,6 +660,12 @@
   </wsdl:message>
   <wsdl:message name="WTSP_TSP_GET_INPUTDATASoapOut">
     <wsdl:part name="parameters" element="tns:WTSP_TSP_GET_INPUTDATAResponse" />
+  </wsdl:message>
+  <wsdl:message name="TEST_MD5SoapIn">
+    <wsdl:part name="parameters" element="tns:TEST_MD5" />
+  </wsdl:message>
+  <wsdl:message name="TEST_MD5SoapOut">
+    <wsdl:part name="parameters" element="tns:TEST_MD5Response" />
   </wsdl:message>
   <wsdl:message name="GetDatabaseInformationHttpGetIn" />
   <wsdl:message name="GetDatabaseInformationHttpGetOut">
@@ -711,6 +769,30 @@
     <wsdl:part name="data8" type="s:string" />
   </wsdl:message>
   <wsdl:message name="WTSP_RESULT_MASSDATAHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="WTSP_RESULT_MASSDATA_CLOBHttpGetIn">
+    <wsdl:part name="programId" type="s:string" />
+    <wsdl:part name="programPassword" type="s:string" />
+    <wsdl:part name="ISN" type="s:string" />
+    <wsdl:part name="error" type="s:string" />
+    <wsdl:part name="device" type="s:string" />
+    <wsdl:part name="TSP" type="s:string" />
+    <wsdl:part name="data" type="s:string" />
+    <wsdl:part name="status" type="s:string" />
+    <wsdl:part name="CPKFlag" type="s:string" />
+    <wsdl:part name="aoiloc" type="s:string" />
+    <wsdl:part name="data2" type="s:string" />
+    <wsdl:part name="data3" type="s:string" />
+    <wsdl:part name="data4" type="s:string" />
+    <wsdl:part name="data5" type="s:string" />
+    <wsdl:part name="data6" type="s:string" />
+    <wsdl:part name="data7" type="s:string" />
+    <wsdl:part name="data8" type="s:string" />
+    <wsdl:part name="clobType" type="s:string" />
+    <wsdl:part name="clobData" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="WTSP_RESULT_MASSDATA_CLOBHttpGetOut">
     <wsdl:part name="Body" element="tns:string" />
   </wsdl:message>
   <wsdl:message name="WTSP_GETIMACHttpGetIn">
@@ -892,6 +974,12 @@
   <wsdl:message name="WTSP_TSP_GET_INPUTDATAHttpGetOut">
     <wsdl:part name="Body" element="tns:string" />
   </wsdl:message>
+  <wsdl:message name="TEST_MD5HttpGetIn">
+    <wsdl:part name="Text" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="TEST_MD5HttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
   <wsdl:message name="GetDatabaseInformationHttpPostIn" />
   <wsdl:message name="GetDatabaseInformationHttpPostOut">
     <wsdl:part name="Body" element="tns:string" />
@@ -994,6 +1082,30 @@
     <wsdl:part name="data8" type="s:string" />
   </wsdl:message>
   <wsdl:message name="WTSP_RESULT_MASSDATAHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="WTSP_RESULT_MASSDATA_CLOBHttpPostIn">
+    <wsdl:part name="programId" type="s:string" />
+    <wsdl:part name="programPassword" type="s:string" />
+    <wsdl:part name="ISN" type="s:string" />
+    <wsdl:part name="error" type="s:string" />
+    <wsdl:part name="device" type="s:string" />
+    <wsdl:part name="TSP" type="s:string" />
+    <wsdl:part name="data" type="s:string" />
+    <wsdl:part name="status" type="s:string" />
+    <wsdl:part name="CPKFlag" type="s:string" />
+    <wsdl:part name="aoiloc" type="s:string" />
+    <wsdl:part name="data2" type="s:string" />
+    <wsdl:part name="data3" type="s:string" />
+    <wsdl:part name="data4" type="s:string" />
+    <wsdl:part name="data5" type="s:string" />
+    <wsdl:part name="data6" type="s:string" />
+    <wsdl:part name="data7" type="s:string" />
+    <wsdl:part name="data8" type="s:string" />
+    <wsdl:part name="clobType" type="s:string" />
+    <wsdl:part name="clobData" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="WTSP_RESULT_MASSDATA_CLOBHttpPostOut">
     <wsdl:part name="Body" element="tns:string" />
   </wsdl:message>
   <wsdl:message name="WTSP_GETIMACHttpPostIn">
@@ -1175,6 +1287,12 @@
   <wsdl:message name="WTSP_TSP_GET_INPUTDATAHttpPostOut">
     <wsdl:part name="Body" element="tns:string" />
   </wsdl:message>
+  <wsdl:message name="TEST_MD5HttpPostIn">
+    <wsdl:part name="Text" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="TEST_MD5HttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
   <wsdl:portType name="SFISTSPWebServiceSoap">
     <wsdl:operation name="GetDatabaseInformation">
       <wsdl:input message="tns:GetDatabaseInformationSoapIn" />
@@ -1207,6 +1325,10 @@
     <wsdl:operation name="WTSP_RESULT_MASSDATA">
       <wsdl:input message="tns:WTSP_RESULT_MASSDATASoapIn" />
       <wsdl:output message="tns:WTSP_RESULT_MASSDATASoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <wsdl:input message="tns:WTSP_RESULT_MASSDATA_CLOBSoapIn" />
+      <wsdl:output message="tns:WTSP_RESULT_MASSDATA_CLOBSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="WTSP_GETIMAC">
       <wsdl:input message="tns:WTSP_GETIMACSoapIn" />
@@ -1268,6 +1390,10 @@
       <wsdl:input message="tns:WTSP_TSP_GET_INPUTDATASoapIn" />
       <wsdl:output message="tns:WTSP_TSP_GET_INPUTDATASoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <wsdl:input name="TEST_MD5" message="tns:TEST_MD5SoapIn" />
+      <wsdl:output name="TEST_MD5" message="tns:TEST_MD5SoapOut" />
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="SFISTSPWebServiceHttpGet">
     <wsdl:operation name="GetDatabaseInformation">
@@ -1301,6 +1427,10 @@
     <wsdl:operation name="WTSP_RESULT_MASSDATA">
       <wsdl:input message="tns:WTSP_RESULT_MASSDATAHttpGetIn" />
       <wsdl:output message="tns:WTSP_RESULT_MASSDATAHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <wsdl:input message="tns:WTSP_RESULT_MASSDATA_CLOBHttpGetIn" />
+      <wsdl:output message="tns:WTSP_RESULT_MASSDATA_CLOBHttpGetOut" />
     </wsdl:operation>
     <wsdl:operation name="WTSP_GETIMAC">
       <wsdl:input message="tns:WTSP_GETIMACHttpGetIn" />
@@ -1362,6 +1492,10 @@
       <wsdl:input message="tns:WTSP_TSP_GET_INPUTDATAHttpGetIn" />
       <wsdl:output message="tns:WTSP_TSP_GET_INPUTDATAHttpGetOut" />
     </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <wsdl:input name="TEST_MD5" message="tns:TEST_MD5HttpGetIn" />
+      <wsdl:output name="TEST_MD5" message="tns:TEST_MD5HttpGetOut" />
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="SFISTSPWebServiceHttpPost">
     <wsdl:operation name="GetDatabaseInformation">
@@ -1395,6 +1529,10 @@
     <wsdl:operation name="WTSP_RESULT_MASSDATA">
       <wsdl:input message="tns:WTSP_RESULT_MASSDATAHttpPostIn" />
       <wsdl:output message="tns:WTSP_RESULT_MASSDATAHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <wsdl:input message="tns:WTSP_RESULT_MASSDATA_CLOBHttpPostIn" />
+      <wsdl:output message="tns:WTSP_RESULT_MASSDATA_CLOBHttpPostOut" />
     </wsdl:operation>
     <wsdl:operation name="WTSP_GETIMAC">
       <wsdl:input message="tns:WTSP_GETIMACHttpPostIn" />
@@ -1455,6 +1593,10 @@
     <wsdl:operation name="WTSP_TSP_GET_INPUTDATA">
       <wsdl:input message="tns:WTSP_TSP_GET_INPUTDATAHttpPostIn" />
       <wsdl:output message="tns:WTSP_TSP_GET_INPUTDATAHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <wsdl:input name="TEST_MD5" message="tns:TEST_MD5HttpPostIn" />
+      <wsdl:output name="TEST_MD5" message="tns:TEST_MD5HttpPostOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="SFISTSPWebServiceSoap" type="tns:SFISTSPWebServiceSoap">
@@ -1524,6 +1666,15 @@
     </wsdl:operation>
     <wsdl:operation name="WTSP_RESULT_MASSDATA">
       <soap:operation soapAction="http://www.pegatroncorp.com/SFISWebService/WTSP_RESULT_MASSDATA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <soap:operation soapAction="http://www.pegatroncorp.com/SFISWebService/WTSP_RESULT_MASSDATA_CLOB" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1666,6 +1817,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <soap:operation soapAction="http://www.pegatroncorp.com/SFISWebService/TEST_MD5" style="document" />
+      <wsdl:input name="TEST_MD5">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TEST_MD5">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="SFISTSPWebServiceSoap12" type="tns:SFISTSPWebServiceSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
@@ -1734,6 +1894,15 @@
     </wsdl:operation>
     <wsdl:operation name="WTSP_RESULT_MASSDATA">
       <soap12:operation soapAction="http://www.pegatroncorp.com/SFISWebService/WTSP_RESULT_MASSDATA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <soap12:operation soapAction="http://www.pegatroncorp.com/SFISWebService/WTSP_RESULT_MASSDATA_CLOB" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -1876,6 +2045,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <soap12:operation soapAction="http://www.pegatroncorp.com/SFISWebService/TEST_MD5" style="document" />
+      <wsdl:input name="TEST_MD5">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TEST_MD5">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="SFISTSPWebServiceHttpGet" type="tns:SFISTSPWebServiceHttpGet">
     <http:binding verb="GET" />
@@ -1944,6 +2122,15 @@
     </wsdl:operation>
     <wsdl:operation name="WTSP_RESULT_MASSDATA">
       <http:operation location="/WTSP_RESULT_MASSDATA" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <http:operation location="/WTSP_RESULT_MASSDATA_CLOB" />
       <wsdl:input>
         <http:urlEncoded />
       </wsdl:input>
@@ -2083,6 +2270,15 @@
         <http:urlEncoded />
       </wsdl:input>
       <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <http:operation location="/TEST_MD5" />
+      <wsdl:input name="TEST_MD5">
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output name="TEST_MD5">
         <mime:mimeXml part="Body" />
       </wsdl:output>
     </wsdl:operation>
@@ -2161,6 +2357,15 @@
         <mime:mimeXml part="Body" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="WTSP_RESULT_MASSDATA_CLOB">
+      <http:operation location="/WTSP_RESULT_MASSDATA_CLOB" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="WTSP_GETIMAC">
       <http:operation location="/WTSP_GETIMAC" />
       <wsdl:input>
@@ -2296,20 +2501,29 @@
         <mime:mimeXml part="Body" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="Str2MD5">
+      <http:operation location="/TEST_MD5" />
+      <wsdl:input name="TEST_MD5">
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output name="TEST_MD5">
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="SFISTSPWebService">
-    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">SFIS Web Services for TSP[v1.62 (SOA)]</wsdl:documentation>
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">SFIS Web Services for TSP[v1.65 (SOA)]</wsdl:documentation>
     <wsdl:port name="SFISTSPWebServiceSoap" binding="tns:SFISTSPWebServiceSoap">
-      <soap:address location="http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx" />
+      <soap:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
     <wsdl:port name="SFISTSPWebServiceSoap12" binding="tns:SFISTSPWebServiceSoap12">
-      <soap12:address location="http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx" />
+      <soap12:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
     <wsdl:port name="SFISTSPWebServiceHttpGet" binding="tns:SFISTSPWebServiceHttpGet">
-      <http:address location="http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx" />
+      <http:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
     <wsdl:port name="SFISTSPWebServiceHttpPost" binding="tns:SFISTSPWebServiceHttpPost">
-      <http:address location="http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx" />
+      <http:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

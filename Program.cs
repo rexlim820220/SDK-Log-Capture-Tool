@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using SDK_Log_Capture_Tool.ATEQ;
 using SDK_Log_Capture_Tool.Utils;

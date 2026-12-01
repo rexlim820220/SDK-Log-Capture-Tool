@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net.Sockets;
 using NModbus.Device;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;

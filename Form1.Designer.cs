@@ -1,4 +1,4 @@
-
+﻿
 namespace SDK_Log_Capture_Tool
 {
     partial class SDK_Log_Capturer
@@ -132,10 +132,10 @@ namespace SDK_Log_Capture_Tool
             this.tabControl.Location = new System.Drawing.Point(21, 8);
             this.tabControl.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 0;
+            this.tabControl.SelectedIndex = 2;
             this.tabControl.Size = new System.Drawing.Size(1003, 394);
             this.tabControl.TabIndex = 0;
-            this.tabControl.SelectedTab = ATEQ_F620_TabPage;
+            this.tabControl.SelectedTab = this.N2_Filler_tabPage;
             this.tabControl.Selecting += TabControl_Selecting;
             // 
             // ATEQ_F620_TabPage
@@ -151,6 +151,7 @@ namespace SDK_Log_Capture_Tool
             this.ATEQ_F620_TabPage.Padding = new System.Windows.Forms.Padding(2);
             this.ATEQ_F620_TabPage.Size = new System.Drawing.Size(995, 368);
             this.ATEQ_F620_TabPage.TabIndex = 0;
+            this.ATEQ_F620_TabPage.Enabled = false;
             this.ATEQ_F620_TabPage.Text = "ATEQ F620";
             this.ATEQ_F620_TabPage.UseVisualStyleBackColor = true;
             // 
@@ -781,7 +782,7 @@ namespace SDK_Log_Capture_Tool
             this.N2_Filler_tabPage.Controls.Add(this.label_hint_N2Filler);
             this.N2_Filler_tabPage.Controls.Add(this.ISN_N2Filler);
             this.N2_Filler_tabPage.Controls.Add(this.label_N2Filler);
-            this.N2_Filler_tabPage.Enabled = false;
+            this.N2_Filler_tabPage.Enabled = true;
             this.N2_Filler_tabPage.Location = new System.Drawing.Point(4, 22);
             this.N2_Filler_tabPage.Margin = new System.Windows.Forms.Padding(2);
             this.N2_Filler_tabPage.Name = "N2_Filler_tabPage";

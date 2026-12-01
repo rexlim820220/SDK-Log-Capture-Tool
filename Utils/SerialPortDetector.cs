@@ -1,4 +1,4 @@
-using System.Management;
+﻿using System.Management;
 using System.IO.Ports;
 
 namespace SDK_Log_Capture_Tool.Utils

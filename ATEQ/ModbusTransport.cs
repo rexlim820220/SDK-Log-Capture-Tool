@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using NModbus;
 using NModbus.Serial;
 using System.IO.Ports;

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 
 namespace SDK_Log_Capture_Tool.ATEQ
 {

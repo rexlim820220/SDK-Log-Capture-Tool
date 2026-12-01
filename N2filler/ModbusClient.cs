@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using EasyModbus;
 
 namespace SDK_Log_Capture_Tool.ModbusTcp

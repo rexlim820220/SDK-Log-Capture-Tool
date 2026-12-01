@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Windows.Forms;
 using System.Threading.Tasks;
@@ -46,21 +46,21 @@ namespace SDK_Log_Capture_Tool
             {
                 _monitor = new AteqStatusMonitor(transport);
                 int[] test = transport.ReadHoldingRegisters(0, 1);
-                Console.WriteLine("ATEQ F620 connection success.");
+                Console.WriteLine("N2 Filler connection success.");
                 _n2PressureReader = new PressureReader("192.168.1.2");
                 Console.WriteLine($"Default logFilePath is '{logFilePath}'");
                 // ===============================
                 //    Keep trying LoginAsync(1)
                 // ===============================
                 SfisResult loginResult;
-                var logoutResult = await _f620sfisService.LoginAsync(2); // Logout
+                var logoutResult = await _n2sfisService.LoginAsync(2); // Logout
                 Console.WriteLine($"Force logout previous session: {(logoutResult.IsSuccess ? "OK" : "No session or failed")}");
 
                 while (true)
                 {
                     token.ThrowIfCancellationRequested();
 
-                    loginResult = await _f620sfisService.LoginAsync(1); // Login
+                    loginResult = await _n2sfisService.LoginAsync(1); // Login
                     if (loginResult.IsSuccess)
                         break;
 
@@ -68,7 +68,7 @@ namespace SDK_Log_Capture_Tool
                 }
 
                 ShowResult(true, "SFIS Login",
-                           $"Login successful: {loginResult.Response} as device {_f620sfisService.GetDevice()}.");
+                           $"Login successful: {loginResult.Response} as device {_n2sfisService.GetDevice()}.");
             }
             catch (OperationCanceledException)
             {
@@ -78,7 +78,7 @@ namespace SDK_Log_Capture_Tool
             catch (Exception ex)
             {
                 ShowResult(false, "Instrument Connection Failed",
-                          "Unable to connect to ATEQ F620 leak tester! " +
+                          "Unable to connect to N2 Filler tester! " +
                           "Please confirm that the COM Port is correct.\n\n" +
                           ex.Message);
 
@@ -153,7 +153,7 @@ namespace SDK_Log_Capture_Tool
         private void RefreshControlState()
         {
             bool hasISN = !string.IsNullOrEmpty(txtISNATEQ.Text);
- 
+            
             check_isRosta.Enabled = hasISN;
 
             if (!check_isRosta.Checked)
@@ -208,7 +208,7 @@ namespace SDK_Log_Capture_Tool
                 current_rosta_step++;
 
                 // 3. 執行您的資料暫存邏輯 (例如存入 List)
-                // StoreResultToTemp(result);
+                // StoreResultToTemp(result); 
 
                 if (current_rosta_step < rosta_target_count)
                 {
@@ -844,7 +844,7 @@ namespace SDK_Log_Capture_Tool
 
         private async void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            await _f620sfisService.LoginAsync(2);
+            await _n2sfisService.LoginAsync(2);
         }
     }
 }

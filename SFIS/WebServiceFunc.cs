@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using System.Text;
 using System.Configuration;
 using System.Threading.Tasks;
-using SDK_Log_Capture_Tool.pty.sfis.n1;
+using SDK_Log_Capture_Tool.pty.sftsp.n7;
 
 namespace SDK_Log_Capture_Tool.SFIS
 {

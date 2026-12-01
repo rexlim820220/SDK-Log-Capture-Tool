@@ -1,4 +1,4 @@
-namespace SDK_Log_Capture_Tool.ModbusTcp
+﻿namespace SDK_Log_Capture_Tool.ModbusTcp
 {
     public class PressureResult
     {
