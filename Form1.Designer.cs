@@ -135,7 +135,7 @@ namespace SDK_Log_Capture_Tool
             this.tabControl.SelectedIndex = 2;
             this.tabControl.Size = new System.Drawing.Size(1003, 394);
             this.tabControl.TabIndex = 0;
-            this.tabControl.SelectedTab = this.N2_Filler_tabPage;
+            this.tabControl.SelectedTab = this.ATEQ_F620_TabPage;
             this.tabControl.Selecting += TabControl_Selecting;
             // 
             // ATEQ_F620_TabPage
@@ -151,7 +151,7 @@ namespace SDK_Log_Capture_Tool
             this.ATEQ_F620_TabPage.Padding = new System.Windows.Forms.Padding(2);
             this.ATEQ_F620_TabPage.Size = new System.Drawing.Size(995, 368);
             this.ATEQ_F620_TabPage.TabIndex = 0;
-            this.ATEQ_F620_TabPage.Enabled = false;
+            this.ATEQ_F620_TabPage.Enabled = true;
             this.ATEQ_F620_TabPage.Text = "ATEQ F620";
             this.ATEQ_F620_TabPage.UseVisualStyleBackColor = true;
             // 

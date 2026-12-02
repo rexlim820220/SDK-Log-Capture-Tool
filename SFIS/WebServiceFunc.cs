@@ -18,7 +18,7 @@ namespace SDK_Log_Capture_Tool.SFIS
             {
                 ConfigurationManager.RefreshSection("appSettings");
                 return ConfigurationManager.AppSettings["SFISWebServiceUrl"] ??
-                       "http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx";
+                       "http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx";
             }
         }
         public string GetDevice() { return _parameters?.Device; }
@@ -59,7 +59,7 @@ namespace SDK_Log_Capture_Tool.SFIS
                 {
                     return SfisResult.Failure(response, $"SFIS Login 失敗: {ex.Message}");
                 }
-            });
+            }).ConfigureAwait(false);
         }
         #endregion
 
@@ -68,7 +68,7 @@ namespace SDK_Log_Capture_Tool.SFIS
         {
             if (!_isLoggedIn)
             {
-                var loginResult = await LoginAsync(1);
+                var loginResult = await LoginAsync(1).ConfigureAwait(false);
                 if (!loginResult.IsSuccess)
                     return SfisResult.Failure(loginResult.Response, "Error: Cannot call CHKROUTE when logged out");
             }

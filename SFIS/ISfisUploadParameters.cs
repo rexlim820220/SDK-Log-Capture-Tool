@@ -44,7 +44,7 @@ namespace SDK_Log_Capture_Tool.SFIS
     {
         public override string ProgramId => "TSP_DTAUTO";
         public override string ProgramPassword => ":e5T.?H3?n";
-        public override string Device => "984530";
+        public override string Device => "980530";
         public override string UserID => "LA0800494";
         public override string UserPassword => "LA0800494";
         public override string TSP => "F620";
