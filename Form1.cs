@@ -19,13 +19,16 @@ namespace SDK_Log_Capture_Tool
         private readonly ISfisService _watersfisService;
         private readonly ISfisService _n2sfisService;
         private readonly string logFilePath = $"D:\\F620_Log_{DateTime.Now:yyyy_MM_dd}.txt";
-        public SDK_Log_Capturer(IAteqModbusTransport transport, ISfisService sfisService = null)
+        public SDK_Log_Capturer(IAteqModbusTransport transport,
+            ISfisService f620Service = null,
+            ISfisService waterService = null,
+            ISfisService n2Service = null)
         {
             InitializeComponent();
 
-            _f620sfisService = sfisService ?? new WebServiceFunc(new F620_Sfis_Upload_Para());
-            _watersfisService = sfisService ?? new WebServiceFunc(new Water_Sfis_Upload_Para());
-            _n2sfisService = sfisService ?? new WebServiceFunc(new N2_Sfis_Upload_Para());
+            _f620sfisService = f620Service ?? new WebServiceFunc(new F620_Sfis_Upload_Para());
+            _watersfisService = waterService ?? new WebServiceFunc(new Water_Sfis_Upload_Para());
+            _n2sfisService = n2Service ?? new WebServiceFunc(new N2_Sfis_Upload_Para());
             _transport = transport;
 
             this.Load += SDK_Log_Capturer_Load;

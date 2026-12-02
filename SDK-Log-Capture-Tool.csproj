@@ -162,10 +162,10 @@
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>SDK_Log_Capture_Tool_com_borland_demo_Service1</CachedSettingsPropName>
     </WebReferenceUrl>
-    <WebReferenceUrl Include="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx">
+    <WebReferenceUrl Include="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\pty.sftsp.n7\</RelPath>
-      <UpdateFromURL>https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx</UpdateFromURL>
+      <UpdateFromURL>http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

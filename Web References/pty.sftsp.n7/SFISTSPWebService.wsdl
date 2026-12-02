@@ -2514,16 +2514,16 @@
   <wsdl:service name="SFISTSPWebService">
     <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">SFIS Web Services for TSP[v1.65 (SOA)]</wsdl:documentation>
     <wsdl:port name="SFISTSPWebServiceSoap" binding="tns:SFISTSPWebServiceSoap">
-      <soap:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
+      <soap:address location="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
     <wsdl:port name="SFISTSPWebServiceSoap12" binding="tns:SFISTSPWebServiceSoap12">
-      <soap12:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
+      <soap12:address location="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
     <wsdl:port name="SFISTSPWebServiceHttpGet" binding="tns:SFISTSPWebServiceHttpGet">
-      <http:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
+      <http:address location="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
     <wsdl:port name="SFISTSPWebServiceHttpPost" binding="tns:SFISTSPWebServiceHttpPost">
-      <http:address location="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
+      <http:address location="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

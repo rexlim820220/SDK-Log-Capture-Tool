@@ -50,10 +50,15 @@ namespace SDK_Log_Capture_Tool.SFIS
                         status: _status
                     );
 
-                    bool success = response != null && response.TrimStart().StartsWith("1");
+                    if (response == null)
+                        return SfisResult.Failure(null, "SFIS Login returned null response");
+
+                    bool success = response.TrimStart().StartsWith("1");
                     if (success) _isLoggedIn = true;
 
-                    return SfisResult.Success(response);
+                    return success
+                        ? SfisResult.Success(response)
+                        : SfisResult.Failure(response, "SFIS Login failed: response does not start with '1'");
                 }
                 catch (Exception ex)
                 {

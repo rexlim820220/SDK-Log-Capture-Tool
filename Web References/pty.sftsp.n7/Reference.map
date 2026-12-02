@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Results>
-    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx?wsdl" filename="SFISTSPWebService.wsdl" />
-    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.DiscoveryDocumentReference" url="https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx?disco" filename="SFISTSPWebService.disco" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx?wsdl" filename="SFISTSPWebService.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.DiscoveryDocumentReference" url="http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx?disco" filename="SFISTSPWebService.disco" />
   </Results>
 </DiscoveryClientResultsFile>

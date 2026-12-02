@@ -36,7 +36,7 @@ namespace SDK_Log_Capture_Tool.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("https://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx")]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://pty-sftsp-n7.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx")]
         public string SDK_Log_Capture_Tool_pty_sftsp_n7_SFISTSPWebService {
             get {
                 return ((string)(this["SDK_Log_Capture_Tool_pty_sftsp_n7_SFISTSPWebService"]));
