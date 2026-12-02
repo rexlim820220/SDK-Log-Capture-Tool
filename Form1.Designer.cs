@@ -351,7 +351,7 @@ namespace SDK_Log_Capture_Tool
             // 
             // Status_Column
             // 
-            this.Status_Column.HeaderText = "Modbus Status";
+            this.Status_Column.HeaderText = "Test Status";
             this.Status_Column.MinimumWidth = 8;
             this.Status_Column.Name = "Status_Column";
             this.Status_Column.ToolTipText = "Status";
