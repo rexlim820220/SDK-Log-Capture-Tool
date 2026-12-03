@@ -8,6 +8,16 @@ namespace SDK_Log_Capture_Tool
 {
     static class Program
     {
+        /// <summary>
+        /// Signals that startup cannot proceed (e.g. PL2303 missing in Release).
+        /// The user-facing MessageBox has already been shown by the thrower;
+        /// Main catches this and exits without showing a second dialog.
+        /// </summary>
+        private sealed class StationStartupFailedException : Exception
+        {
+            public StationStartupFailedException(string message) : base(message) { }
+        }
+
         ///<summary>
         ///應用程式的主要進入點。
         ///</summary>
@@ -17,10 +27,16 @@ namespace SDK_Log_Capture_Tool
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            StationType station = SelectStation();
-            IAteqModbusTransport transport = CreateTransportIfNeeded(station);
-
-            Application.Run(new SDK_Log_Capturer(transport, station));
+            try
+            {
+                StationType station = SelectStation();
+                IAteqModbusTransport transport = CreateTransportIfNeeded(station);
+                Application.Run(new SDK_Log_Capturer(transport, station));
+            }
+            catch (StationStartupFailedException)
+            {
+                // MessageBox already shown by CreateTransportIfNeeded; exit silently.
+            }
         }
 
         /// <summary>
@@ -62,6 +78,11 @@ namespace SDK_Log_Capture_Tool
         /// Creates the ATEQ F620 transport only when the active station needs it.
         /// Non-F620 stations (WaterBath, N2Filler) do not require the PL2303
         /// serial port and skip the transport creation entirely.
+        ///
+        /// In Release mode, when the F620 station is configured but the PL2303
+        /// USB serial port is absent, shows the legacy "Not found" MessageBox and
+        /// throws StationStartupFailedException so Main can exit cleanly
+        /// instead of constructing a half-initialized form.
         /// </summary>
         private static IAteqModbusTransport CreateTransportIfNeeded(StationType station)
         {
@@ -75,7 +96,8 @@ namespace SDK_Log_Capture_Tool
                 return new MockModbusTransport();
 #else
                 MessageBox.Show("Not found Prolific PL2303GT USB Serial Port!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return null;
+                throw new StationStartupFailedException(
+                    "PL2303 USB Serial Port not found; cannot start F620 station in Release mode.");
 #endif
             }
             return new ModbusTransport(targetPortName);
