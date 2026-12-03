@@ -56,14 +56,14 @@ namespace SDK_Log_Capture_Tool
                 //    Keep trying LoginAsync(1)
                 // ===============================
                 SfisResult loginResult;
-                var logoutResult = await _n2sfisService.LoginAsync(2); // Logout
+                var logoutResult = await _f620sfisService.LoginAsync(2); // Logout
                 Console.WriteLine($"Force logout previous session: {(logoutResult.IsSuccess ? "OK" : "No session or failed")}");
 
                 while (true)
                 {
                     token.ThrowIfCancellationRequested();
 
-                    loginResult = await _n2sfisService.LoginAsync(1); // Login
+                    loginResult = await _f620sfisService.LoginAsync(1); // Login
                     if (loginResult.IsSuccess)
                         break;
 
@@ -71,7 +71,7 @@ namespace SDK_Log_Capture_Tool
                 }
 
                 ShowResult(true, "SFIS Login",
-                           $"Login successful: {loginResult.Response} as device {_n2sfisService.GetDevice()}.");
+                           $"Login successful: {loginResult.Response} as device {_f620sfisService.GetDevice()}.");
             }
             catch (OperationCanceledException)
             {
