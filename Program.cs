@@ -16,23 +16,43 @@ namespace SDK_Log_Capture_Tool
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            IAteqModbusTransport transport;
-            string targetPortName = SerialPortDetector.FindProlificUsbPort();
+            StationType station = SelectStation();
+            IAteqModbusTransport transport = CreateTransportIfNeeded(station);
 
+            Application.Run(new SDK_Log_Capturer(transport, station));
+        }
+
+        /// <summary>
+        /// Resolves which station this executable instance is configured for.
+        /// Current behavior is hardcoded to F620 to preserve legacy deployment;
+        /// future work: read from App.config (key "StationType") or CLI arg.
+        /// </summary>
+        private static StationType SelectStation()
+        {
+            return StationType.F620;
+        }
+
+        /// <summary>
+        /// Creates the ATEQ F620 transport only when the active station needs it.
+        /// Non-F620 stations (WaterBath, N2Filler) do not require the PL2303
+        /// serial port and skip the transport creation entirely.
+        /// </summary>
+        private static IAteqModbusTransport CreateTransportIfNeeded(StationType station)
+        {
+            if (station != StationType.F620)
+                return null;
+
+            string targetPortName = SerialPortDetector.FindProlificUsbPort();
             if (string.IsNullOrEmpty(targetPortName))
             {
 #if DEBUG
-                transport = new MockModbusTransport();
+                return new MockModbusTransport();
 #else
                 MessageBox.Show("Not found Prolific PL2303GT USB Serial Port!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return null;
 #endif
             }
-            else
-            {
-                transport = new ModbusTransport(targetPortName);
-            }
-            Application.Run(new SDK_Log_Capturer(transport));
+            return new ModbusTransport(targetPortName);
         }
     }
 }

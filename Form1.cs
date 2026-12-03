@@ -9,32 +9,99 @@ using System.Text;
 
 namespace SDK_Log_Capture_Tool
 {
+    /// <summary>
+    /// Which station this executable instance is configured for. Drives the
+    /// constructor-time selection of the SFIS service, the per-station log
+    /// path, the active TabPage, and station-specific resource initialization
+    /// (AteqStatusMonitor for F620, PressureReader for N2Filler).
+    /// </summary>
+    public enum StationType
+    {
+        F620,
+        WaterBath,
+        N2Filler,
+    }
+
+    /// <summary>
+    /// Centralizes per-station defaults (display label, log-file prefix,
+    /// default SFIS service factory) so the Form does not hardcode
+    /// station-specific strings or service construction.
+    /// </summary>
+    public static class StationProfiles
+    {
+        public static string TabTitle(StationType station)
+        {
+            switch (station)
+            {
+                case StationType.F620:      return "ATEQ F620";
+                case StationType.WaterBath: return "Water Bath";
+                case StationType.N2Filler:  return "N\u2082 Filler";
+                default:                    return station.ToString();
+            }
+        }
+
+        public static string LogFilePrefix(StationType station)
+        {
+            switch (station)
+            {
+                case StationType.F620:      return "F620";
+                case StationType.WaterBath: return "WaterBath";
+                case StationType.N2Filler:  return "N2Filler";
+                default:                    return "SDK";
+            }
+        }
+
+        public static ISfisService CreateDefaultSfisService(StationType station)
+        {
+            switch (station)
+            {
+                case StationType.F620:      return new WebServiceFunc(new F620_Sfis_Upload_Para());
+                case StationType.WaterBath: return new WebServiceFunc(new Water_Sfis_Upload_Para());
+                case StationType.N2Filler:  return new WebServiceFunc(new N2_Sfis_Upload_Para());
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(station), station, "Unknown station type");
+            }
+        }
+    }
+
     public partial class SDK_Log_Capturer : Form
     {
         private int rosta_target_count = 2; // 未來可改為 N 次
         private int current_rosta_step = 0; // 目前第幾次
-        private AteqStatusMonitor _monitor;
-        private PressureReader _n2PressureReader;
-        private readonly ISfisService _f620sfisService;
-        private readonly ISfisService _watersfisService;
-        private readonly ISfisService _n2sfisService;
-        private readonly string logFilePath = $"D:\\F620_Log_{DateTime.Now:yyyy_MM_dd}.txt";
+
+        // Active station drives which service / tab / log path is used.
+        private readonly StationType _station;
+        private readonly ISfisService _sfisService;
+        private readonly string logFilePath;
+
+        // Station-conditional resources. Null when the active station does not need them.
+        private IAteqModbusTransport _transport;        // F620 only
+        private AteqStatusMonitor _monitor;             // F620 only
+        private PressureReader _pressureReader;         // N2Filler only
+
         public SDK_Log_Capturer(IAteqModbusTransport transport,
-            ISfisService f620Service = null,
-            ISfisService waterService = null,
-            ISfisService n2Service = null)
+            StationType station,
+            ISfisService sfisService = null)
         {
             InitializeComponent();
 
-            _f620sfisService = f620Service ?? new WebServiceFunc(new F620_Sfis_Upload_Para());
-            _watersfisService = waterService ?? new WebServiceFunc(new Water_Sfis_Upload_Para());
-            _n2sfisService = n2Service ?? new WebServiceFunc(new N2_Sfis_Upload_Para());
+            _station = station;
+            _sfisService = sfisService ?? StationProfiles.CreateDefaultSfisService(station);
             _transport = transport;
+            logFilePath = $"D:\\{StationProfiles.LogFilePrefix(station)}_Log_{DateTime.Now:yyyy_MM_dd}.txt";
+
+            // Re-pin the initial tab to the active station. Designer selected
+            // N2_Filler_tabPage (TabIndex=2) by default; override here.
+            switch (station)
+            {
+                case StationType.F620:      tabControl.SelectedTab = ATEQ_F620_TabPage; break;
+                case StationType.WaterBath: tabControl.SelectedTab = Water_Bath_tabPage; break;
+                case StationType.N2Filler:  tabControl.SelectedTab = N2_Filler_tabPage; break;
+                default:                    tabControl.SelectedTab = ATEQ_F620_TabPage; break;
+            }
 
             this.Load += SDK_Log_Capturer_Load;
         }
-
-        private IAteqModbusTransport _transport;
 
         private async void SDK_Log_Capturer_Load(object sender, EventArgs e)
         {
@@ -45,25 +112,36 @@ namespace SDK_Log_Capture_Tool
 
         private async Task InitializeAsync(IAteqModbusTransport transport, CancellationToken token = default)
         {
+            string stationLabel = StationProfiles.TabTitle(_station);
             try
             {
-                _monitor = new AteqStatusMonitor(transport);
-                int[] test = transport.ReadHoldingRegisters(0, 1);
-                Console.WriteLine("N2 Filler connection success.");
-                _n2PressureReader = new PressureReader("192.168.1.2");
+                if (_station == StationType.F620)
+                {
+                    if (transport == null)
+                        throw new InvalidOperationException("ATEQ F620 transport is required for the F620 station.");
+                    _monitor = new AteqStatusMonitor(transport);
+                    int[] test = transport.ReadHoldingRegisters(0, 1);
+                }
+                Console.WriteLine($"{stationLabel} connection success.");
+
+                if (_station == StationType.N2Filler)
+                {
+                    _pressureReader = new PressureReader("192.168.1.2");
+                }
+
                 Console.WriteLine($"Default logFilePath is '{logFilePath}'");
                 // ===============================
                 //    Keep trying LoginAsync(1)
                 // ===============================
                 SfisResult loginResult;
-                var logoutResult = await _f620sfisService.LoginAsync(2); // Logout
+                var logoutResult = await _sfisService.LoginAsync(2); // Logout
                 Console.WriteLine($"Force logout previous session: {(logoutResult.IsSuccess ? "OK" : "No session or failed")}");
 
                 while (true)
                 {
                     token.ThrowIfCancellationRequested();
 
-                    loginResult = await _f620sfisService.LoginAsync(1); // Login
+                    loginResult = await _sfisService.LoginAsync(1); // Login
                     if (loginResult.IsSuccess)
                         break;
 
@@ -71,7 +149,7 @@ namespace SDK_Log_Capture_Tool
                 }
 
                 ShowResult(true, "SFIS Login",
-                           $"Login successful: {loginResult.Response} as device {_f620sfisService.GetDevice()}.");
+                           $"Login successful: {loginResult.Response} as device {_sfisService.GetDevice()}.");
             }
             catch (OperationCanceledException)
             {
@@ -80,8 +158,8 @@ namespace SDK_Log_Capture_Tool
             }
             catch (Exception ex)
             {
-                ShowResult(false, "Instrument Connection Failed",
-                          "Unable to connect to N2 Filler tester! " +
+                ShowResult(false, $"{stationLabel} Connection Failed",
+                          $"Unable to connect to {stationLabel} tester! " +
                           "Please confirm that the COM Port is correct.\n\n" +
                           ex.Message);
 
@@ -233,8 +311,14 @@ namespace SDK_Log_Capture_Tool
 
         private void TabControl_Selecting(object sender, TabControlCancelEventArgs e)
         {
-            if (e.TabPage == Water_Bath_tabPage ||
-                e.TabPage == N2_Filler_tabPage)
+            TabPage activeTab = ATEQ_F620_TabPage;
+            switch (_station)
+            {
+                case StationType.F620:      activeTab = ATEQ_F620_TabPage; break;
+                case StationType.WaterBath: activeTab = Water_Bath_tabPage; break;
+                case StationType.N2Filler:  activeTab = N2_Filler_tabPage; break;
+            }
+            if (e.TabPage != activeTab)
             {
                 e.Cancel = true;
             }
@@ -258,7 +342,7 @@ namespace SDK_Log_Capture_Tool
                                     : "0";
 
                 // Step 1: Check Route
-                var chkResult = _f620sfisService.CheckRouteAsync(isn).Result;
+                var chkResult = _sfisService.CheckRouteAsync(isn).Result;
                 if (!chkResult.IsSuccess)
                 {
                     ShowResult(false, "Check Route Failed", chkResult.Response, chkResult.ErrorMessage);
@@ -285,7 +369,7 @@ namespace SDK_Log_Capture_Tool
                     leak
                 );
                 string pData = pDataBuilder.ToString();
-                SfisResult uploadResult = _f620sfisService.UploadResult(isn, pData);
+                SfisResult uploadResult = _sfisService.UploadResult(isn, pData);
                 ShowResult(uploadResult.IsSuccess,
                            uploadResult.IsSuccess ? "Upload Successful" : "Upload Failed",
                            uploadResult.Response,
@@ -456,7 +540,7 @@ namespace SDK_Log_Capture_Tool
 
                 if (!string.IsNullOrEmpty(isn))
                 {
-                    var chkResult = _watersfisService.CheckRouteAsync(isn).Result;
+                    var chkResult = _sfisService.CheckRouteAsync(isn).Result;
                     if (!chkResult.IsSuccess)
                     {
                         ShowResult(false, "Loop 1 Check Route Failed", chkResult.Response, chkResult.ErrorMessage);
@@ -471,7 +555,7 @@ namespace SDK_Log_Capture_Tool
                         return;
                     }
 
-                    SfisResult uploadResult = _watersfisService.UploadResult(isn, tomData);
+                    SfisResult uploadResult = _sfisService.UploadResult(isn, tomData);
                     ShowResult(
                         uploadResult.IsSuccess,
                         uploadResult.IsSuccess
@@ -525,7 +609,7 @@ namespace SDK_Log_Capture_Tool
 
                 if (!string.IsNullOrEmpty(isn))
                 {
-                    var chkResult = _watersfisService.CheckRouteAsync(isn).Result;
+                    var chkResult = _sfisService.CheckRouteAsync(isn).Result;
                     if (!chkResult.IsSuccess)
                     {
                         ShowResult(false, "Loop 2 Check Route Failed", chkResult.Response, chkResult.ErrorMessage);
@@ -540,7 +624,7 @@ namespace SDK_Log_Capture_Tool
                         return;
                     }
 
-                    SfisResult uploadResult = _watersfisService.UploadResult(isn, tomData);
+                    SfisResult uploadResult = _sfisService.UploadResult(isn, tomData);
                     ShowResult(
                         uploadResult.IsSuccess,
                         uploadResult.IsSuccess
@@ -594,7 +678,7 @@ namespace SDK_Log_Capture_Tool
 
                 if (!string.IsNullOrEmpty(isn))
                 {
-                    var chkResult = _watersfisService.CheckRouteAsync(isn).Result;
+                    var chkResult = _sfisService.CheckRouteAsync(isn).Result;
                     if (!chkResult.IsSuccess)
                     {
                         ShowResult(false, "Loop 3 Check Route Failed", chkResult.Response, chkResult.ErrorMessage);
@@ -609,7 +693,7 @@ namespace SDK_Log_Capture_Tool
                         return;
                     }
 
-                    SfisResult uploadResult = _watersfisService.UploadResult(isn, tomData);
+                    SfisResult uploadResult = _sfisService.UploadResult(isn, tomData);
                     ShowResult(
                         uploadResult.IsSuccess,
                         uploadResult.IsSuccess
@@ -663,7 +747,7 @@ namespace SDK_Log_Capture_Tool
 
                 if (!string.IsNullOrEmpty(isn))
                 {
-                    var chkResult = _watersfisService.CheckRouteAsync(isn).Result;
+                    var chkResult = _sfisService.CheckRouteAsync(isn).Result;
                     if (!chkResult.IsSuccess)
                     {
                         ShowResult(false, "Loop 4 Check Route Failed", chkResult.Response, chkResult.ErrorMessage);
@@ -678,7 +762,7 @@ namespace SDK_Log_Capture_Tool
                         return;
                     }
 
-                    SfisResult uploadResult = _watersfisService.UploadResult(isn, tomData);
+                    SfisResult uploadResult = _sfisService.UploadResult(isn, tomData);
                     ShowResult(
                         uploadResult.IsSuccess,
                         uploadResult.IsSuccess
@@ -774,7 +858,7 @@ namespace SDK_Log_Capture_Tool
             {
                 return;
             }
-            var result = _n2PressureReader.ReadPressure();
+            var result = _pressureReader.ReadPressure();
 
             if (result.IsValid)
             {
@@ -803,7 +887,7 @@ namespace SDK_Log_Capture_Tool
 
                 if (!string.IsNullOrEmpty(isn))
                 {
-                    var chkResult = _n2sfisService.CheckRouteAsync(isn).Result;
+                    var chkResult = _sfisService.CheckRouteAsync(isn).Result;
                     if (!chkResult.IsSuccess)
                     {
                         ShowResult(false, "N2 Check Route Failed", chkResult.Response, chkResult.ErrorMessage);
@@ -819,7 +903,7 @@ namespace SDK_Log_Capture_Tool
                         return;
                     }
 
-                    SfisResult uploadResult = _n2sfisService.UploadResult(isn, N2Data);
+                    SfisResult uploadResult = _sfisService.UploadResult(isn, N2Data);
                     ShowResult(
                         uploadResult.IsSuccess,
                         uploadResult.IsSuccess
@@ -847,7 +931,7 @@ namespace SDK_Log_Capture_Tool
 
         private async void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            await _n2sfisService.LoginAsync(2);
+            await _sfisService.LoginAsync(2);
         }
     }
 }
