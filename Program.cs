@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Configuration;
 using System.Windows.Forms;
 using SDK_Log_Capture_Tool.ATEQ;
 using SDK_Log_Capture_Tool.Utils;
@@ -24,12 +25,37 @@ namespace SDK_Log_Capture_Tool
 
         /// <summary>
         /// Resolves which station this executable instance is configured for.
-        /// Current behavior is hardcoded to F620 to preserve legacy deployment;
-        /// future work: read from App.config (key "StationType") or CLI arg.
+        /// Reads from App.config appSettings key "StationType" (case-insensitive).
+        /// Falls back to StationType.F620 when the key is missing, empty, or
+        /// unparseable, to preserve legacy deployment behavior.
         /// </summary>
         private static StationType SelectStation()
         {
-            return StationType.F620;
+            const string ConfigKey = "StationType";
+            const StationType Fallback = StationType.F620;
+
+            try
+            {
+                string raw = ConfigurationManager.AppSettings[ConfigKey];
+                if (string.IsNullOrWhiteSpace(raw))
+                    return Fallback;
+
+                if (Enum.TryParse(raw.Trim(), ignoreCase: true, out StationType parsed)
+                    && Enum.IsDefined(typeof(StationType), parsed))
+                {
+                    return parsed;
+                }
+
+                Console.Error.WriteLine(
+                    $"[WARN] App.config '{ConfigKey}'='{raw}' is not a valid StationType; falling back to {Fallback}.");
+                return Fallback;
+            }
+            catch (ConfigurationErrorsException ex)
+            {
+                Console.Error.WriteLine(
+                    $"[WARN] Failed to read App.config '{ConfigKey}': {ex.Message}; falling back to {Fallback}.");
+                return Fallback;
+            }
         }
 
         /// <summary>
